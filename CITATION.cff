@@ -1,26 +1,25 @@
+# Generated from https://github.com/soodoku/soodoku.github.io/blob/main/research/catalog.json
+# Edit the catalog, not this file.
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below."
+message: If you use these materials, please cite the paper.
+title: "Replication materials for: Holier Than Thou? No Large Partisan Gaps in the Consumption of Pornography Online"
 authors:
-  - family-names: "Sood"
-    given-names: "Gaurav"
-  - family-names: "Shen"
-    given-names: "Lucas"
-title: "Holier Than Thou? No Large Partisan Gaps in the Consumption of Pornography Online"
-version: "1.0.0"
-doi: "10.51685/jqd.2024.011"
-date-released: 2024-04
-url: "https://journalqd.org/article/view/4282"
-
+  - given-names: "Gaurav"
+    family-names: "Sood"
+  - given-names: "Lucas"
+    family-names: "Shen"
+repository-code: "https://github.com/themains/adult"
+url: "https://gsood.com/research/holier-than-thou-no-large-partisan-gap-in-consumption-of-pornography-online/"
 preferred-citation:
   type: article
-  authors:
-    - family-names: "Sood"
-      given-names: "Gaurav"
-    - family-names: "Shen"
-      given-names: "Lucas"
   title: "Holier Than Thou? No Large Partisan Gaps in the Consumption of Pornography Online"
+  authors:
+    - given-names: "Gaurav"
+      family-names: "Sood"
+    - given-names: "Lucas"
+      family-names: "Shen"
   journal: "Journal of Quantitative Description: Digital Media"
   volume: "4"
   year: 2024
-  month: 4
   doi: "10.51685/jqd.2024.011"
+  url: "https://doi.org/10.51685/jqd.2024.011"
