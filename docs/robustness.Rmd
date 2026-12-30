@@ -1,0 +1,92 @@
+```{r, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE, results = "asis")
+```
+<!-- Written by scripts/05_robustness.R from docs/robustness.Rmd; do not edit. -->
+
+# Robustness checks
+
+These checks repeat the paper's partisan comparisons with other measures, samples, adjustments and standard errors. Gaps are Republicans minus Democrats.
+
+| Finding in the paper | Robustness |
+|:--|:--|
+| Similar shares of Democrats and Republicans visit pornographic sites | Holds for all `r nrow(any_consumption)` measures and samples |
+| Republicans are higher in the far right tail | Same direction for every measure at the 90th percentile of hours; the bootstrap interval is wider than the paper's |
+| Covariates in the regression bring the gap to zero | Holds for every measure of everyone. The gap stays when Democrats are reweighted to match Republicans, and is imprecise among people with recorded time |
+
+## Who visits pornographic sites
+
+```{r}
+knitr::kable(any_consumption, digits = 1)
+```
+
+## Gaps with other measures and samples
+
+The columns are different ways to decide what is pornography, then different samples. Bands are the paper's 95% intervals.
+
+![Partisan gaps at each quantile, by measure and sample](../figs/robustness_gaps.png)
+
+At the 90th percentile:
+
+```{r}
+knitr::kable(tail_gaps)
+```
+
+## Other ways to adjust
+
+A quantile regression with covariates compares Republicans and Democrats who share an age, gender, race, education and region, and assumes one gap for all such groups. Reweighting asks a different question: how would the two parties' whole distributions differ if Democrats had the Republicans' demographics? Intervals are from 1,000 bootstrap samples of people.
+
+```{r}
+knitr::kable(adjusted_gaps)
+```
+
+## Standard errors in the tail
+
+The paper's standard errors use one density of the residuals for everyone, as Stata and statsmodels do. `quantreg` can estimate the density person by person or resample people (2,000 times).
+
+```{r}
+knitr::kable(tail_errors, digits = 2)
+```
+
+## Distributions by party
+
+People who visited a pornographic site, on a log scale:
+
+![Percentiles of consumption by party](../figs/robustness_distributions.png)
+
+The top percentiles, which the paper's tables cut at the 95th:
+
+```{r}
+knitr::kable(top_percentiles, digits = 1)
+```
+
+Visits, for everyone who visited a pornographic site:
+
+```{r}
+knitr::kable(visits_percentiles, digits = 1)
+```
+
+All percentiles when `piedomains` classifies the sites:
+
+```{r}
+knitr::kable(piedomains_percentiles, digits = 1)
+```
+
+## Concentration by party
+
+Left: time per visitor and site on the ten most-used sites and on all others. Right: how visitors divide their time among their own favorite sites.
+
+![Concentration of time by party](../figs/robustness_concentration.png)
+
+## Visitors and non-visitors
+
+Mean (SD) or number (%). P-values are from Welch t tests and chi-squared tests; SMD is the absolute standardized mean difference.
+
+```{r}
+gtsummary::as_kable(consumers, format = "pipe")
+```
+
+## States
+
+Averages for the `r nrow(states)` states with at least `r smallest_group` people. Most rest on few people.
+
+![State averages](../figs/robustness_states.png)
