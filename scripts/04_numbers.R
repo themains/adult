@@ -24,8 +24,7 @@ other_sites <- pages |>
 adult_cutoff <- stats::quantile(adult_sites$visits, 0.99)
 site_means <- tapply(site_minutes$minutes, site_minutes$site, mean)
 domains <- unique(stats::na.omit(pages$private_domain))
-coverage <- readr::read_csv(project_file("data", "vt_domain_categories.csv"), col_types = readr::cols(.default = "c")) |>
-  dplyr::filter(domain %in% domains)
+coverage <- dplyr::filter(read_virustotal(), domain %in% domains)
 
 # 2. Partisan comparisons ---
 

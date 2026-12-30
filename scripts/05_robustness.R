@@ -135,9 +135,10 @@ plot <- ggplot2::ggplot(by_party, ggplot2::aes(percentile, value, color = party)
 save_figure(plot, "robustness_distributions", width = 8, height = 6, formats = "png")
 
 users <- dplyr::filter(people, hours > 0)
-top_percentiles <- tabulate_percentiles(users, "hours", split_by_party(users), c(0.9, 0.95, 0.96, 0.97, 0.98, 0.99, 1)) |>
+top <- c(0.9, 0.95, 0.96, 0.97, 0.98, 0.99, 1)
+top_percentiles <- tabulate_percentiles(users, "hours", split_by_party(users), top) |>
   dplyr::left_join(
-    tabulate_percentiles(users, "time_pct", split_by_party(users), c(0.9, 0.95, 0.96, 0.97, 0.98, 0.99, 1)),
+    tabulate_percentiles(users, "time_pct", split_by_party(users), top),
     by = "percentile", suffix = c(" (hours)", " (% of time)")
   )
 visits_percentiles <- dplyr::left_join(
@@ -178,7 +179,8 @@ favorites <- dplyr::summarize(ranked, share = mean(share), .by = c(party, rank))
   ggplot2::scale_y_continuous(labels = scales::percent) +
   ggplot2::labs(x = "A person's sites, by time spent", y = "Average share of time", color = NULL) +
   theme_paper()
-save_figure(patchwork::wrap_plots(top_ten, favorites), "robustness_concentration", width = 9, height = 4, formats = "png")
+plot <- patchwork::wrap_plots(top_ten, favorites)
+save_figure(plot, "robustness_concentration", width = 9, height = 4, formats = "png")
 
 # 6. People who visited pornographic sites, and those who did not ---
 

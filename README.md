@@ -1,3 +1,6 @@
+
+<!-- Written by scripts/06_readme.R from README.Rmd; do not edit README.md. -->
+
 ## Holier Than Thou? No Large Partisan Gaps in the Consumption of Pornography Online
 
 ![retractions](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/themains/adult/main/.github/badges/retraction_status.json)
@@ -20,24 +23,40 @@ Consumption of pornography has been blamed for a variety of societal ills, inclu
 
 ### Key Results
 
-**Distribution of Partisan Differences in Hours Spent on Pornographic Sites**
-<p align="center"><img width="55%" src="./figs/quantile_reg_duration_adult.png"></p>
+A month of browsing (June 2022) by 1,135 people. A visit is one page in the RealityMine web export.
 
-**Distribution of Partisan Differences in Percentage of Time Spent on Pornographic Sites**
-<p align="center"><img width="55%" src="./figs/quantile_reg_proportion_duration_adult.png"></p>
 
-### Replication Materials
-* [Data](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/VIV4TS)
-* [Scripts](scripts/)
-  * `python scripts/build_page_visits.py path/to/web_export` prepares the browsing records; the numbered notebooks follow in order.
-  * Set `CATEGORIZED_ONLY=1` when running notebooks 20, 30 and 31 to produce the Appendix D results.
-* [Tables](tabs/)
-* [Figures](figs/)
-* [Manuscript](ms/)
+|Party      | People| Visited a pornographic site (%)| Median minutes, if any| 95th percentile hours, if any|
+|:----------|------:|-------------------------------:|----------------------:|-----------------------------:|
+|Democrat   |    501|                            31.5|                   13.9|                           6.9|
+|Republican |    333|                            29.4|                   40.8|                          12.4|
 
-### Note
+The figures show Republicans minus Democrats at each quantile, with 95% confidence intervals.
 
-We measure pornographic content on domains using [piedomains](https://github.com/themains/piedomains) (and the YouGov-provided classifications).
+**Hours on pornographic sites**
+
+<p align="center"><img width="55%" src="./figs/gaps_hours.png" alt="Partisan gap in hours at each quantile"></p>
+
+**Percentage of time on pornographic sites**
+
+<p align="center"><img width="55%" src="./figs/gaps_time_pct.png" alt="Partisan gap in the percentage of time at each quantile"></p>
+
+The [robustness checks](docs/robustness.md) repeat the comparisons with other classifiers, samples, adjustments and standard errors, including those not in the paper.
+
+### Data
+
+* [YouGov browsing data on Harvard Dataverse](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/VIV4TS)
+* [`data/yougov_domain_categories.csv`](data/yougov_domain_categories.csv): YouGov's categories for each domain, which the paper's main measure uses
+* [`data/false_positives_list.csv`](data/false_positives_list.csv): domains in YouGov's "Adult" category that do not mainly carry pornography, checked by hand
+* [`data/piedomains_classification.csv.gz`](data/piedomains_classification.csv.gz): predictions from [piedomains](https://github.com/themains/piedomains)
+* [`data/vt_domain_categories.csv`](data/vt_domain_categories.csv): categories from Forcepoint, Bitdefender, alphaMountain and others, through [VirusTotal](https://www.virustotal.com/)
+
+### Reproduce
+
+1. Build the browsing tables with [yougovbrowsing](https://github.com/themains/yougovbrowsing), cloned beside this repository. To keep them elsewhere, set `YOUGOV_BROWSING_DATA` to their folder.
+2. Run `make restore`, then `make paper`.
+
+`Rscript scripts/99_run_all.R` runs the numbered scripts in `scripts/`; adding stage numbers, such as `2 3`, runs only those. Functions are in `R/`. The manuscript is [`ms/main.tex`](ms/main.tex), and `make manuscript` compiles it from the saved [tables](tabs/) and [figures](figs/).
 
 ### Authors
 

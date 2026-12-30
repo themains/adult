@@ -46,14 +46,15 @@
 
 \usepackage[T1]{fontenc}
 \usepackage{fontspec}
-\fontspec{Times New Roman}
 \date{}
 \providecommand{\keywords}[1]
 {
    \small	
   \textit{\hspace{-1em} Keywords: } #1
 }
-\newfontfamily\headingfont[]{Arial}
+\IfFontExistsTF{Arial}
+  {\newfontfamily\headingfont{Arial}}
+  {\newfontfamily\headingfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold]}
 %Add Author names to headers and footers here:
 \fancypagestyle{firstpage}{
   \fancyhf{}% clear all fields
@@ -596,7 +597,7 @@ Swapping the horizontal axis for any adult content looks similar in \cref{fig:tu
 \clearpage
 
 \begin{landscape}% Landscape page
-    \begin{table}[ht] \centering \ssmall \setlength\tabcolsep{0 pt} \setlength{\defaultaddspace}{0pt}
+    \begin{table}[ht] \centering \ssmall \setlength\tabcolsep{2.5 pt} \setlength{\defaultaddspace}{0pt}
     \caption{Distribution of Partisan Differences in Hours Spent on Pornography}
     \label{tab:quantile-estimates-hours}
 	\textbf{Panel A. Unconditional quantile estimates}\par\smallskip
@@ -623,7 +624,7 @@ Swapping the horizontal axis for any adult content looks similar in \cref{fig:tu
 
 
 \begin{landscape}% Landscape page
-    \begin{table}[ht] \centering \ssmall \setlength\tabcolsep{0 pt} \setlength{\defaultaddspace}{0pt}
+    \begin{table}[ht] \centering \ssmall \setlength\tabcolsep{2.5 pt} \setlength{\defaultaddspace}{0pt}
     \caption{Distribution of Partisan Differences in the Percentage of Time Spent on Pornography}
     \label{tab:quantile-estimates-time}
 	\textbf{Panel A. Unconditional quantile estimates}\par\smallskip
@@ -1187,7 +1188,7 @@ Swapping the horizontal axis for any adult content looks similar in \cref{fig:tu
 
 
 \begin{landscape}% Landscape page
-    \begin{table}[ht] \centering \ssmall \setlength\tabcolsep{0 pt} \setlength{\defaultaddspace}{0pt}
+    \begin{table}[ht] \centering \ssmall \setlength\tabcolsep{2.5 pt} \setlength{\defaultaddspace}{0pt}
     \caption{Distribution of Partisan Differences in Visits to Pornographic Sites}
     \label{tab:quantile-estimates-traffic}
 	\textbf{Panel A. Unconditional quantile estimates}\par\smallskip
@@ -1214,7 +1215,7 @@ Swapping the horizontal axis for any adult content looks similar in \cref{fig:tu
 
 
 \begin{landscape}% Landscape page
-    \begin{table}[ht] \centering \ssmall \setlength\tabcolsep{0 pt} \setlength{\defaultaddspace}{0pt}
+    \begin{table}[ht] \centering \ssmall \setlength\tabcolsep{2.5 pt} \setlength{\defaultaddspace}{0pt}
     \caption{Distribution of Partisan Differences in Percentage of Total Visits to Pornographic Sites}
     \label{tab:quantile-estimates-prop-traffic}
 	\textbf{Panel A. Unconditional quantile estimates}\par\smallskip

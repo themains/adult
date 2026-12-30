@@ -1,48 +1,33 @@
-.DEFAULT_GOAL := help
+.PHONY: restore analysis manuscript paper format lint test check ci-docker clean
 
-FIGURES_DIR := ./figs
-TABLES_DIR := ./tabs
-SCRIPTS_DIR := ./scripts
-MS_DIR := ./ms
-PY_UTILITIES := $(SCRIPTS_DIR)/utils/utils.py $(SCRIPTS_DIR)/utils/data_utils.py
+restore:
+	Rscript --vanilla -e 'if (!requireNamespace("renv", quietly = TRUE)) install.packages("renv", repos = "https://cloud.r-project.org"); renv::load(project = getwd()); renv::restore(prompt = FALSE)'
 
-EXECUTE_JUPYTERNB = cd $(SCRIPTS_DIR) && runpynb $(<F) 
+analysis:
+	Rscript scripts/99_run_all.R
 
-.PHONY: descriptives
-descriptives: # Make descriptive results
-	@echo "+ $@"
-	$(EXECUTE_JUPYTERNB) 1*.ipynb
+manuscript:
+	cd ms && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
-.PHONY: summary
-summary: # Make tables for summary statistics and percentiles
-	@echo "+ $@"
-	$(EXECUTE_JUPYTERNB) 2*.ipynb 
+paper: analysis
+	$(MAKE) manuscript
 
-.PHONY: reg
-reg: # Make regression results (tables & figures)	
-	@echo "+ $@"
-	$(EXECUTE_JUPYTERNB) 3*.ipynb
+format:
+	Rscript -e 'styler::style_dir("R"); styler::style_dir("scripts"); styler::style_dir("tests")'
 
-.PHONY: purge
-purge: # Purge all output files in ./figs and ./tabs
-	@echo "+ $@"	
-	rm -f $(FIGURES_DIR)/*	
-	rm -f $(TABLES_DIR)/*	
+lint:
+	Rscript -e 'l <- unlist(lapply(c("R", "scripts", "tests"), lintr::lint_dir), recursive = FALSE); print(l); quit(status = as.integer(length(l) > 0))'
 
-.PHONY: ms
-ms: # Build LaTeX manuscript using latexmk
-	@echo "+ $@"
-	cd $(MS_DIR) && latexmk -xelatex main.tex
-	cd $(MS_DIR) && latexmk -c main.tex
+test:
+	Rscript tests/testthat.R
 
-.PHONY: build	
-build: # Prepare data and figure folders if they do not exist
-build: purge descriptives summary reg
+check: lint test manuscript
 
-.PHONY: all
-all: # Run notebooks to get results and compile manuscript
-all: build ms
+ci-docker:
+	docker run --rm -v "$(CURDIR):/project" -w /project \
+		-v r_renv_cache:/root/.cache/R/renv \
+		-e RENV_CONFIG_REPOS_OVERRIDE=https://packagemanager.posit.co/cran/latest \
+		rocker/verse:4.6.0 bash -c "apt-get update && apt-get install -y libharfbuzz-dev libfribidi-dev libfontconfig1-dev && make restore check"
 
-.PHONY: help		
-help: # Show Help
-	@egrep -h '\s#\s' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?# "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
+clean:
+	cd ms && latexmk -C main.tex

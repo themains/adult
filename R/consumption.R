@@ -1,6 +1,12 @@
+#' Each domain's category in every VirusTotal source. Some columns are nearly
+#' empty, so their types are given and not guessed.
+read_virustotal <- function() {
+  readr::read_csv(project_file("data", "vt_domain_categories.csv"), col_types = readr::cols(.default = "c"))
+}
+
 #' Domains that each outside classifier calls pornography
 read_adult_domains <- function() {
-  virustotal <- readr::read_csv(project_file("data", "vt_domain_categories.csv"), col_types = readr::cols(.default = "c"))
+  virustotal <- read_virustotal()
   piedomains <- readr::read_csv(project_file("data", "piedomains_classification.csv.gz"), show_col_types = FALSE)
   list(
     piedomains = piedomains$private_domain[piedomains$pred_label %in% "porn" & piedomains$label_prob >= 0.033],
