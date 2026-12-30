@@ -1,43 +1,88 @@
+from pathlib import Path
+
+import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 import statsmodels.formula.api as smf
-try:
-    from stargazer.stargazer import Stargazer
-except:
-    pass
+from pandas.api.types import is_numeric_dtype
+from stargazer.stargazer import Stargazer
 
-def pandas_to_tex(df, texfile, index=False):
-    if texfile.split(".")[-1] != ".tex":
-        texfile += ".tex"
-
-    tex_table = df.to_latex(index=index, header=False)
-    tex_table_fragment = "\n".join(tex_table.split("\n")[2:-3])
-    # Remove the last \\ in the tex fragment to prevent the annoying
-    # "Misplaced \noalign" LaTeX error when I use \bottomrule
-    tex_table_fragment = tex_table_fragment[:-2]
-
-    with open(texfile, "w") as tf:
-        tf.write(tex_table_fragment)
-    return None
+GROUP_LABELS = {
+    "R": "Republicans",
+    "D": "Democrats",
+    "RD": "Partisans",
+    "I": "Independents",
+    "Inan": "Independents/DK",
+}
 
 
-def tableone_to_texfrag(tableone, texfile):
-    tex_table = tableone.tabulate(tablefmt="latex")
-    # line #1 = \begin{tabular}...
-    # line #2 = headers..
-    # line #3 = \hline
-    # last line = \end{tabular}
-    # 2nd last line = \hline
-    tex_table_fragment = "\n".join(tex_table.split("\n")[4:-2])
-    # Remove the last \\ in the tex fragment to prevent the annoying
-    # "Misplaced \noalign" LaTeX error when I use \bottomrule
-    tex_table_fragment = tex_table_fragment[:-2]
-    # Save
-    if texfile.split(".")[-1] != ".tex":
-        texfile += ".tex"
-    with open(texfile, "w") as tf:
-        tf.write(tex_table_fragment)
-    return None
+def write_table(table, path):
+    """Write a data frame as a complete booktabs tabular, headers included."""
+    left_aligned = [not is_numeric_dtype(dtype) for dtype in table.dtypes]
+    styler = (
+        table.style.format(precision=1, thousands=",", na_rep="", escape="latex")
+        .format_index(escape="latex", axis="index")
+        .format_index(escape="latex", axis="columns")
+    )
+    styler.to_latex(
+        path,
+        hrules=True,
+        column_format="l" * table.index.nlevels
+        + "".join("l" if left else "r" for left in left_aligned),
+        multicol_align="c",
+        multirow_align="t",
+    )
+
+
+def write_percentiles(table, path, unit):
+    """Write percentiles of one outcome, for everyone or by party.
+
+    Party columns end in a key of GROUP_LABELS.
+    """
+    table = table.set_index(
+        pd.Index([f"p{100 * share:.0f}" for share in table["Percentile"]])
+    ).drop(columns="Percentile")
+    table = table.apply(
+        lambda column: pd.to_numeric(column.astype(str).str.replace(",", ""))
+    )
+    if table.shape[1] == 1:
+        table.columns = [unit]
+    else:
+        groups = [GROUP_LABELS[name.rsplit("_", 1)[1]] for name in table.columns]
+        table.columns = pd.MultiIndex.from_product([[unit], groups])
+    write_table(table, path)
+
+
+def write_balance(balance, path, groups):
+    """Write a TableOne comparison. `groups` relabels its two group columns."""
+    table = balance.tableone.droplevel(0, axis="columns")
+    columns = {
+        "Missing": "Missing",
+        "Overall": "Total",
+        **groups,
+        "P-Value": "P-value",
+        "SMD": "SMD",
+    }
+    table = table.rename(columns=lambda name: "SMD" if name.startswith("SMD") else name)
+    table = table.rename(columns=columns).rename_axis([None, None])
+    table = table[[c for c in dict.fromkeys(columns.values()) if c in table]]
+    write_table(table, path)
+
+
+def write_regressions(stargazer, path, columns):
+    """Write a stargazer table with one labeled column per model.
+
+    The manuscript's captions name the outcome, so the table leaves it out.
+    """
+    stargazer.custom_columns(columns, [1] * len(columns))
+    stargazer.show_r2 = False
+    stargazer.show_adj_r2 = False
+    stargazer.show_residual_std_err = False
+    stargazer.show_f_statistic = False
+    stargazer.show_pseudo_r2 = False
+    stargazer.show_notes = False
+    stargazer.dep_var_name = None
+    Path(path).write_text(stargazer.render_latex(only_tabular=True))
 
 
 def fit_quantile_reg(y, x, quantile, df, z=None):
@@ -65,7 +110,6 @@ def fit_ols_reg(y, x, df, z=None):
     else:
         ols_model = smf.ols(f"{y} ~ {x} + {z}", df)
     ols_results = ols_model.fit()
-    ols_ci = ols_results.conf_int().loc[x].tolist()
     ols_results = dict(
         intercept=ols_results.params["Intercept"],
         estimate=ols_results.params[x],
@@ -79,7 +123,7 @@ def fit_ols_reg(y, x, df, z=None):
 
 
 def esttab_ols_quantile(y, x, quantiles, df, z=None, significant_digits=2):
-    ## Set up regression models (quantile & OLS)
+    # Set up regression models (quantile & OLS)
     if z is None:
         quantile_model = smf.quantreg(f"{y} ~ {x}", df)
         ols_model = smf.ols(f"{y} ~ {x}", df)
@@ -87,27 +131,27 @@ def esttab_ols_quantile(y, x, quantiles, df, z=None, significant_digits=2):
         quantile_model = smf.quantreg(f"{y} ~ {x} + {z}", df)
         ols_model = smf.ols(f"{y} ~ {x} + {z}", df)
 
-    ## Fit and store estimates
+    # Fit and store estimates
     reg_results = []
-    
+
     # Store OLS estimates
     reg_results.append(ols_model.fit(cov_type="HC3"))
-    
+
     # Store quantile estimates
     for quantile in quantiles:
         result = quantile_model.fit(q=quantile, max_iter=10_000)
         reg_results.append(result)
     stargazer = Stargazer(reg_results)
 
-    ## Edit stargazer table (absent variables seem to be ignored)
+    # Edit stargazer table (absent variables seem to be ignored)
     coeflabels = {
-        "rep": "Republican", 
+        "rep": "Republican",
         "C(gender)[T.2]": "Female",
         "C(educ2)[T.2]": "Educ (HS)",
         "C(educ2)[T.3]": "Educ (some coll.)",
         "C(educ2)[T.4]": "Educ (coll. grad.)",
         "age": "Age",
-        "age2": "Age$^2$",        
+        "age2": "Age$^2$",
         "C(race2)[T.2]": "Race (Black)",
         "C(race2)[T.3]": "Race (Hispanic)",
         "C(race2)[T.4]": "Race (Asian)",
@@ -115,7 +159,7 @@ def esttab_ols_quantile(y, x, quantiles, df, z=None, significant_digits=2):
         "C(region)[T.2]": "Region (MW)",
         "C(region)[T.3]": "Region (South)",
         "C(region)[T.4]": "Region (West)",
-        "Intercept": "Constant", 
+        "Intercept": "Constant",
     }
     stargazer.rename_covariates(coeflabels)
     if z is None:
@@ -123,25 +167,11 @@ def esttab_ols_quantile(y, x, quantiles, df, z=None, significant_digits=2):
     else:
         stargazer.covariate_order(coeflabels.keys())
     stargazer.significant_digits(significant_digits)
-
-    ## Pare down to get LaTeX *fragment*
-    latex_str = stargazer.render_latex()
-    latex_fragment_str = "\n".join(latex_str.split("\n")[8:-11])
-    # Remove the last \\ in the tex fragment to prevent the annoying
-    # "Misplaced \noalign" LaTeX error when I use \bottomrule
-    latex_fragment_str = latex_fragment_str[:-2]  
-    
-    ## Make sig stars compatible with downstream dcolumns in LaTeX
-    latex_fragment_str = latex_fragment_str.replace("$^{}$", "")
-    latex_fragment_str = latex_fragment_str.replace("$^{*}$", "\sym{c}")
-    latex_fragment_str = latex_fragment_str.replace("$^{**}$", "\sym{b}")
-    latex_fragment_str = latex_fragment_str.replace("$^{***}$", "\sym{a}")
-    return latex_fragment_str, stargazer
+    return stargazer
 
 
-import numpy as np
-import statsmodels.api as sm
 lowess = sm.nonparametric.lowess
+
 
 def lowess_ci(x, y, N=100, conf_interval=0.95, lowess_kw=None, num_points=100):
     """
@@ -154,7 +184,8 @@ def lowess_ci(x, y, N=100, conf_interval=0.95, lowess_kw=None, num_points=100):
     # Lowess smoothing
     smoothed = sm.nonparametric.lowess(exog=x, endog=y, xvals=eval_x, **lowess_kw)
 
-    # Perform bootstrap resamplings of the data and evaluate the smoothing at the fixed set of points
+    # Perform bootstrap resamplings of the data and evaluate the smoothing
+    # at the fixed set of points
     smoothed_values = np.empty((N, num_points))
     for i in range(N):
         sample = np.random.choice(len(x), len(x), replace=True)
@@ -171,4 +202,4 @@ def lowess_ci(x, y, N=100, conf_interval=0.95, lowess_kw=None, num_points=100):
     bottom = sorted_values[bound - 1]
     top = sorted_values[-bound]
 
-    return smoothed, eval_x, bottom, top    
+    return smoothed, eval_x, bottom, top
