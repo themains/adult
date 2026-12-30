@@ -32,10 +32,8 @@ purge: # Purge all output files in ./figs and ./tabs
 .PHONY: ms
 ms: # Build LaTeX manuscript using latexmk
 	@echo "+ $@"
-	@echo "Purging existing pdf"
-	rm -f $(MS_DIR)/adult.pdf
-	cd $(MS_DIR) && latexmk -pdf adult.tex
-	cd $(MS_DIR) && latexmk -c
+	cd $(MS_DIR) && latexmk -xelatex main.tex
+	cd $(MS_DIR) && latexmk -c main.tex
 
 .PHONY: build	
 build: # Prepare data and figure folders if they do not exist

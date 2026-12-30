@@ -1,10 +1,11 @@
+import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 
 
-def change_width(ax, new_value) :
+def change_width(ax, new_value):
     # https://stackoverflow.com/a/44542112
-    for patch in ax.patches :
+    for patch in ax.patches:
         current_width = patch.get_width()
         diff = current_width - new_value
 
@@ -12,21 +13,29 @@ def change_width(ax, new_value) :
         patch.set_width(new_value)
 
         # we recenter the bar
-        patch.set_x(patch.get_x() + diff * .5)
+        patch.set_x(patch.get_x() + diff * 0.5)
 
-def fit_exp(x , y, w=None):
+
+def fit_exp(x, y, w=None):
     # https://rowannicholls.github.io/python/curve_fitting/exponential.html
-#     p = np.polyfit(x, np.log(y), 1, w=np.sqrt(y))    
-    p = np.polyfit(x, np.log(y), 1)    
+    #     p = np.polyfit(x, np.log(y), 1, w=np.sqrt(y))
+    p = np.polyfit(x, np.log(y), 1)
     a = np.exp(p[1])
     b = p[0]
     x_fitted = np.linspace(np.min(x), np.max(x), 100)
     y_fitted = a * np.exp(b * x_fitted)
     return x_fitted, y_fitted
 
-def save_mpl_fig(savepath):
-    plt.savefig(f"{savepath}.pdf", dpi=None, bbox_inches="tight", pad_inches=0)
-    plt.savefig(f"{savepath}.png", dpi=120, bbox_inches="tight", pad_inches=0)
+
+def save_mpl_fig(savepath, png=False):
+    """Save the current figure as a PDF.
+
+    Set png=True only for figures shown in the README, which cannot display PDFs.
+    """
+    options = {"bbox_inches": "tight", "pad_inches": 0}
+    plt.savefig(f"{savepath}.pdf", **options)
+    if png:
+        plt.savefig(f"{savepath}.png", dpi=120, **options)
 
 
 def annotate_states_on_map(gdf_states):
@@ -161,7 +170,8 @@ def annotate_states_on_map(gdf_states):
                 size=ANNOT_SIZE,
                 xytext=(lat - 0.9, long - 0.4),
             )
-    return None    
+    return None
+
 
 try:
     import cmasher as cmr
@@ -172,55 +182,62 @@ try:
     from mapclassify import Quantiles
 except ModuleNotFoundError:
     pass
-import matplotlib as mpl
+
 
 def plot_map(y, gdf):
-    k=6
+    k = 6
     my_cmap = cmr.lavender_r
     my_cmap = cmr.get_sub_cmap(my_cmap, 0.1, 0.9, N=10)
-    
+
     missing_kwds = {
-    "color": "lightgray",
-    "hatch": "|-",
-    "edgecolor": ".4",
-    "label": "NA",
+        "color": "lightgray",
+        "hatch": "|-",
+        "edgecolor": ".4",
+        "label": "NA",
     }
     standard_map_opts = {
-        "scheme":"quantiles",
-        "k":k,
-        "alpha":.8,
-        "linewidth":2,
-        "edgecolor":".9",
-        "missing_kwds":missing_kwds,
+        "scheme": "quantiles",
+        "k": k,
+        "alpha": 0.8,
+        "linewidth": 2,
+        "edgecolor": ".9",
+        "missing_kwds": missing_kwds,
     }
-    
+
     fig, ax = plt.subplots(figsize=(16, 10), facecolor="white")
-    gdf.plot(y,cmap=my_cmap,**standard_map_opts,ax=ax)
+    gdf.plot(y, cmap=my_cmap, **standard_map_opts, ax=ax)
     values = gdf[y].dropna()
-    bins = Quantiles(values, k=k).bins 
-    bins = [values.min()] + list(bins)  
+    bins = Quantiles(values, k=k).bins
+    bins = [values.min()] + list(bins)
     norm = mpl.colors.BoundaryNorm(bins, mpl.cm.bone.N)
-    cb = fig.colorbar(mpl.cm.ScalarMappable(norm=norm, cmap=cmr.lavender_r), 
-                      orientation='vertical', 
-                      format='%.1f',
-                      alpha=0.7, 
-                      pad=-0.03,
-                      ticks=[values.min(), bins[3], values.max()], # set only 2 ticks, min and max values
-                      shrink=.3,
-                      aspect=25*0.3,
-                      drawedges=True,  # see cb.dividers.set_color('white')
-                     )
+    cb = fig.colorbar(
+        mpl.cm.ScalarMappable(norm=norm, cmap=cmr.lavender_r),
+        orientation="vertical",
+        format="%.1f",
+        alpha=0.7,
+        pad=-0.03,
+        ticks=[
+            values.min(),
+            bins[3],
+            values.max(),
+        ],  # set only 2 ticks, min and max values
+        shrink=0.3,
+        aspect=25 * 0.3,
+        drawedges=True,  # see cb.dividers.set_color('white')
+    )
     cb.ax.tick_params(size=0)
     cb.outline.set_edgecolor(".3")
     cb.outline.set_linewidth(2)
-    cb.dividers.set_color('.6')
-    cb.dividers.set_linewidth(1.)
+    cb.dividers.set_color(".6")
+    cb.dividers.set_linewidth(1.0)
     cb.ax.tick_params(labelsize=15)
-    cb.set_ticklabels([
-        f'<= Low\n     ({bins[0]}%)', 
-        f"<= {round(bins[3], 1)}%", 
-        f'<= High\n     ({round(bins[-1], 1)}%)',
-    ])
+    cb.set_ticklabels(
+        [
+            f"<= Low\n     ({bins[0]}%)",
+            f"<= {round(bins[3], 1)}%",
+            f"<= High\n     ({round(bins[-1], 1)}%)",
+        ]
+    )
     annotate_states_on_map(gdf)
     plt.axis("off")
     plt.tight_layout()
