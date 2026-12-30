@@ -1,0 +1,43 @@
+Package: adult
+Type: Project
+Title: Holier Than Thou? Partisan Gaps in the Consumption of Pornography Online
+Version: 2.0.0
+Authors@R: c(
+    person("Lucas", "Shen", role = "aut"),
+    person("Gaurav", "Sood", role = c("aut", "cre")))
+Description: Analyses and manuscript for a study that measures how much
+    pornography a national panel viewed online in one month, and compares
+    Democrats and Republicans.
+Encoding: UTF-8
+Imports:
+    arrow,
+    boot,
+    broom,
+    cardx,
+    cli,
+    dplyr,
+    fixest,
+    forcats,
+    ggplot2,
+    gtsummary,
+    kableExtra,
+    knitr,
+    maps,
+    modelsummary,
+    patchwork,
+    purrr,
+    quantreg,
+    readr,
+    rprojroot,
+    scales,
+    smd,
+    stringr,
+    tibble,
+    tidyr,
+    withr
+Suggests:
+    lintr,
+    renv,
+    styler,
+    testthat
+Config/testthat/edition: 3
