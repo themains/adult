@@ -191,7 +191,7 @@ Are people substituting pornography for other kinds of leisure content? To shed 
          \caption{Shopping}
      \end{subfigure}
 \caption{Time Spent on Online Pornography vs. Non-adult Leisure}
-\caption*{\footnotesize \emph{Notes:} Lowess between time spent on online pornography and time spent on other non-adult leisure (``entertainment'' and ``shopping'') with a bandwidth of .3. Observations above the 90th percentile for adult content consumption are omitted to prevent the graph from being dominated by these outliers. (Given we plot a lowess, such truncation doesn't change the relationship we show.) Non-adult entertainment sites are those with YouGov categories containing ``entertainment'' (e.g., ``Entertainment, Streaming Media'', ``Education, Entertainment, Streaming Media'', ``Business, Entertainment'', etc.)---top five such sites are \texttt{youtube.com}, \texttt{hideout.co}, \texttt{hulu.com}, \texttt{netflix.com}, and \texttt{yahoo.com}. Non-adult shopping sites are those with YouGov categories containing shopping, e.g., ``Business,Shopping,'' ``Messageboards and Forums, Shopping'', etc.---the top five such sites are \texttt{amazon.com}, \texttt{ebay.com}, \texttt{walmart.com}, \texttt{etsy.com}, \texttt{capitaloneshopping.com}, and \texttt{craigslist.org}. The 95\% confidence intervals shaded in blue are bootstrapped (n = 1000). Swapping the horizontal axis for adult content excluding adult-related entertainment and shopping sites looks similar (see \cref{fig:tu_prop_entertainment-prop_pure_adult} in \hyperref[sm:smB]{Appendix B}). 
+\caption*{\footnotesize \emph{Notes:} Lowess between time spent on online pornography and time spent on other non-adult leisure (``entertainment'' and ``shopping'') with a bandwidth of .3. Observations above the 90th percentile for adult content consumption are omitted to prevent the graph from being dominated by these outliers. The lowess does not down-weight outliers, and people who spent no time on a type of content count as zero. Non-adult entertainment sites are those with YouGov categories containing ``entertainment'' (e.g., ``Entertainment, Streaming Media'', ``Education, Entertainment, Streaming Media'', ``Business, Entertainment'', etc.)---top five such sites are \texttt{youtube.com}, \texttt{hideout.co}, \texttt{hulu.com}, \texttt{netflix.com}, and \texttt{yahoo.com}. Non-adult shopping sites are those with YouGov categories containing shopping, e.g., ``Business,Shopping,'' ``Messageboards and Forums, Shopping'', etc.---the top five such sites are \texttt{amazon.com}, \texttt{ebay.com}, \texttt{walmart.com}, \texttt{etsy.com}, \texttt{capitaloneshopping.com}, and \texttt{craigslist.org}. The 95\% confidence intervals shaded in blue are bootstrapped (n = 1000). Swapping the horizontal axis for adult content excluding adult-related entertainment and shopping sites looks similar (see \cref{fig:tu_prop_entertainment-prop_pure_adult} in \hyperref[sm:smB]{Appendix B}). 
 }
 \label{fig:tu_prop_entertainment-prop_adult_duration}
 \end{figure}
@@ -244,9 +244,9 @@ As \cref{fig:quantile_regression_duration} shows, the partisan difference is clo
 
 Looking at the share of time spent on pornographic sites reveals a similar pattern to the one we saw for total time spent (see \cref{fig:quantile_regression_prop_duration}). The partisan difference is nearly zero at the 80th percentile, rising to 10.16 percentage points at the 95th percentile, though the latter estimate is imprecise.
 
-Differences in the percentage of partisans who consume any pornographic content reveal little difference as well. Nearly 31\% percent of Democrats and 30\% percent of Republicans consumed at least some pornography online in June 2022; the difference between the two is not statistically significant (\cref{fig:consume_porn_yes_no}).
+Differences in the percentage of partisans who consume any pornographic content reveal little difference as well. About 31.5\% of Democrats and 29.4\% of Republicans consumed at least some pornography online in June 2022; the difference between the two is not statistically significant (\cref{fig:consume_porn_yes_no}).
 
-In addition to individual-level demographics, we also have precise timestamps for each visit. We use these timestamps to evaluate the extent to which differences in the timing of consumption differ by partisanship. Overall, we find some evidence that Republicans consume more pornography in the morning than Democrats (see \hyperref[sm:smH]{Appendix H}).
+In addition to individual-level demographics, we also have precise timestamps for each visit. We use these timestamps to evaluate the extent to which differences in the timing of consumption differ by partisanship. We find no clear evidence that Republicans and Democrats consume pornography at different times of day (see \hyperref[sm:smH]{Appendix H}).
 
 \subsection{Accounting for Confounders}
 
@@ -482,7 +482,7 @@ The second concern is that our measures are a point in time. We have data from o
 \caption{Time Spent on Online Pure Pornography vs. Non-adult Leisure}
 \caption*{\footnotesize \emph{Notes:}
 Lowess for time spent on online pornography (as defined in \nameref{subsec:measuring_porn_content}) vs. time spent on other non-adult leisure (``entertainment'' and ``shopping'') with a bandwidth of .3.
-Observations above the 90th percentile are omitted. Non-adult entertainment sites are those with YouGov categories containing ``entertainment,'' e.g., ``Entertainment, Streaming Media'', ``Education, Entertainment, Streaming Media'', ``Business, Entertainment'', etc.---top five such sites are \texttt{youtube.com}, \texttt{hideout.co}, \texttt{hulu.com}, \texttt{netflix.com}, and \texttt{yahoo.com}. Non-adult shopping sites are those with YouGov categories containing ``shopping,'' e.g., ``Shopping'', ``Business, Shopping'', ``Messageboards and Forums, Shopping'', etc.---top five of such sites are \texttt{amazon.com}, \texttt{ebay.com}, \texttt{walmart.com}, \texttt{etsy.com}, \texttt{capitaloneshopping.com}, and \texttt{craigslist.org}.
+Observations above the 90th percentile are omitted. The lowess does not down-weight outliers, and people who spent no time on a type of content count as zero. Non-adult entertainment sites are those with YouGov categories containing ``entertainment,'' e.g., ``Entertainment, Streaming Media'', ``Education, Entertainment, Streaming Media'', ``Business, Entertainment'', etc.---top five such sites are \texttt{youtube.com}, \texttt{hideout.co}, \texttt{hulu.com}, \texttt{netflix.com}, and \texttt{yahoo.com}. Non-adult shopping sites are those with YouGov categories containing ``shopping,'' e.g., ``Shopping'', ``Business, Shopping'', ``Messageboards and Forums, Shopping'', etc.---top five of such sites are \texttt{amazon.com}, \texttt{ebay.com}, \texttt{walmart.com}, \texttt{etsy.com}, \texttt{capitaloneshopping.com}, and \texttt{craigslist.org}.
 Top five pure adult sites are: \texttt{xvideos.com}, \texttt{pornhub.com}, \texttt{xnxx.com}, \texttt{rule34.xxx}, and \texttt{xhamster.com} (see \cref{fig:top25_adult}).
 The 95\% confidence intervals shaded in blue are bootstrapped (n = 1000).
 Swapping the horizontal axis for any adult content looks similar in \cref{fig:tu_prop_entertainment-prop_adult_duration}. 
@@ -1316,9 +1316,9 @@ Swapping the horizontal axis for any adult content looks similar in \cref{fig:tu
 \subsection{H. \smHTitle{}}\label{sm:smH}
 % =============================================================================
 
-We analyze whether partisans view pornography at different times during the day. We begin by evaluating the density of the timing of visits to online pornography sites using 24-hour bins. As anticipated, most visits to online pornography sites occur around midnight. We also observe considerable traffic around the midday (1--3 pm, \cref{fig:time-of-day-consumption}). Both these observations track with \cite{webporn}'s findings using web session data. Second, we repeat the evaluation of the density of the timing of visits but split by partisanship. The data suggest that Democratic traffic to pornography sites is concentrated around midnight (11 pm--1 am) while the Republican traffic is concentrated in the early morning (6 am--7 am, \cref{fig:time-of-day-consumption-by-party}).
+We analyze whether partisans view pornography at different times during the day. We begin by evaluating the density of the timing of visits to online pornography sites using 24-hour bins. Visits are spread over the day, with the single busiest hour starting at 11 pm (6.1\% of visits) and considerable traffic around midday (1--3 pm, \cref{fig:time-of-day-consumption}). Both these observations track with \cite{webporn}'s findings using web session data. Second, we repeat the evaluation of the density of the timing of visits but split by partisanship. Democratic traffic to pornography sites is highest around midnight (11 pm--1 am), while Republican traffic is highest in the early morning (6 am--7 am, \cref{fig:time-of-day-consumption-by-party}). A few people account for much of this pattern. One person made 61\% of the Republican visits between 6 am and 7 am.
 
-To formally test whether there are differences in time of consumption by partisanship, we begin by dividing traffic to online pornography sites into six 4-hour bins: (a) 4 am--8 am, (b) 8 am--12 pm, (c) 12 pm--4 pm, (d) 4 pm--8 pm, (e) 8 pm--12 am, and (f) 12 am--4 am. We code a visit depending on which time interval it occurred and regress that time-of-day window on partisanship, weighted by the dwelling time of the visit. Cognizant of the somewhat ad-hoc splits for the time-of-day windows and that we are creating multiple outcome variables, we subject p-values of the partisan point estimate to Bonferroni correction in addition to the adjustments for individual-level demographics.
+To formally test whether there are differences in time of consumption by partisanship, we begin by dividing traffic to online pornography sites into six 4-hour bins: (a) 4 am--8 am, (b) 8 am--12 pm, (c) 12 pm--4 pm, (d) 4 pm--8 pm, (e) 8 pm--12 am, and (f) 12 am--4 am. We code a visit depending on which time interval it occurred and regress that time-of-day window on partisanship, weighted by the dwelling time of the visit. Cognizant of the somewhat ad-hoc splits for the time-of-day windows and that we are creating multiple outcome variables, we subject p-values of the partisan point estimate to Bonferroni correction in addition to the adjustments for individual-level demographics. Each person contributes many visits (43,773 visits by 256 people), so we cluster standard errors by person.
 
 \begin{figure}[ht]
 \centering
@@ -1337,8 +1337,8 @@ To formally test whether there are differences in time of consumption by partisa
     \includegraphics[width=.75\linewidth]{figs/time-of-day-consumption-by-party.pdf}
 \caption{Time-of-Day Traffic to Online Pornography Sites by Party}
 \caption*{\footnotesize \emph{Notes:} 
-        Density plot of traffic to online pornography sites by partisanship (indicated by colors); bars for Republican consumption are also hatched.
-        Data is at the individual-browsing level with timestamped visits to pornography sites (individual-browsing n = 47,611).
+        Density plot of traffic to online pornography sites by partisanship (indicated by colors); bars for Republican consumption are also hatched. Each party's bars sum to one.
+        Data is at the individual-browsing level with timestamped visits to pornography sites (individual-browsing n = 43,773).
         Each of the 24 bins corresponds to an hour of the day.
         See \cref{tab:regtab_wls_visit_timing_4hrbins}, which reports formal tests of differences in time-of-day visits by party.
 	}
@@ -1352,16 +1352,16 @@ To formally test whether there are differences in time of consumption by partisa
 \caption*{\footnotesize \emph{Notes:} 
         Estimates of partisan differences in time-of-day visits to online pornography sites.
         Points represent differences between Republicans relative to Democrats (reference category)---interpreted as proportion differences.
-        The adjusted estimates for 4 am--8 am (indicated in the figure) and 4 pm--8 pm are significant at the 1\% level after Bonferroni correction.
-        Vertical lines are 95\% confidence intervals.
+        No estimate is significant at the 5\% level, before or after Bonferroni correction.
+        Vertical lines are 95\% confidence intervals from standard errors clustered by person.
         This figure offers an alternative visualization of \cref{tab:regtab_wls_visit_timing_4hrbins}.
 	}
     \label{fig:time-of-day-wls-estimates}
 \end{figure}
 
-\cref{fig:time-of-day-wls-estimates} reports a summary of this exercise (\cref{tab:regtab_wls_visit_timing_4hrbins} reports the full set of estimates). The unadjusted estimates suggest that Republicans are more likely to consume pornography during midday (the 12 pm--4 pm window), relative to Democrats, which is significant at the 1 percent level after correction. Conversely, Republicans are less likely to consume pornography late at night (12 am--4 am). These unadjusted findings correspond somewhat to our evaluation of densities of visits by partisanship where Democrat visits to online pornography are concentrated around midnight (\cref{fig:time-of-day-consumption-by-party}).
+\cref{fig:time-of-day-wls-estimates} reports a summary of this exercise (\cref{tab:regtab_wls_visit_timing_4hrbins} reports the full set of estimates). None of the six unadjusted differences is distinguishable from zero. The largest is for late at night (12 am--4 am), when the share of Republicans' viewing time is 5.7 percentage points lower than Democrats' (SE $= 4.8$).
 
-Once we adjust for the individual-level demographics and for day-of-week fixed effects, Republicans are no longer more (or less) likely to consume pornography during the midday (or late at night). However, the adjusted estimates suggest that Republicans are more likely to consume pornography in the early morning (4 am--8 am), specifically five percentage points more likely, and less likely to do so in the late afternoon and early evening (4 pm--8 pm), by about 4.5 percentage points. Both differences are significant at the 1 percent level even after Bonferroni correction (\cref{tab:regtab_wls_visit_timing_4hrbins}).
+Adjusting for individual-level demographics and day-of-week fixed effects does not change this conclusion. The largest adjusted differences are 5.1 percentage points more in the early morning (4 am--8 am, SE $= 4.2$) and 4.5 percentage points less in the late afternoon and early evening (4 pm--8 pm, SE $= 3.7$). The confidence intervals are wide, so the data do not rule out moderate differences in timing either (\cref{tab:regtab_wls_visit_timing_4hrbins}).
 
 
 \begin{table}[!ht] \centering \scriptsize \setlength\tabcolsep{9 pt} \setlength{\defaultaddspace}{0pt}
@@ -1382,7 +1382,8 @@ Once we adjust for the individual-level demographics and for day-of-week fixed e
     Each column represents dummy variables for each of the six 4-hour windows.
     Weights are the duration of each visit.
     Models also adjust for day-of-week fixed effects (not reported to conserve space).
-    See also \cref{fig:time-of-day-consumption-by-party}, which provides descriptive evidence that the density in time-of-day traffic is different by party.
+    See also \cref{fig:time-of-day-consumption-by-party}, which shows the density in time-of-day traffic by party.
+    Standard errors, in parentheses, are clustered by person.
     Significance levels (uncorrected): $^{*}$ 0.05, $^{**}$ 0.01.
     P-values are Bonferroni-corrected for six tests---the $^{***}$ indicates significance at the p = 0.01 level after adjustment.    
     }
