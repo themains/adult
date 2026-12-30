@@ -148,7 +148,7 @@ def esttab_ols_quantile(y, x, quantiles, df, z=None, significant_digits=2):
         "rep": "Republican",
         "C(gender)[T.2]": "Female",
         "C(educ2)[T.2]": "Educ (HS)",
-        "C(educ2)[T.3]": "Educ (some coll.)",
+        "C(educ2)[T.3]": "Educ (some coll. or 2-yr.)",
         "C(educ2)[T.4]": "Educ (coll. grad.)",
         "age": "Age",
         "age2": "Age$^2$",
