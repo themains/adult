@@ -148,7 +148,7 @@ def esttab_ols_quantile(y, x, quantiles, df, z=None, significant_digits=2):
         "rep": "Republican",
         "C(gender)[T.2]": "Female",
         "C(educ2)[T.2]": "Educ (HS)",
-        "C(educ2)[T.3]": "Educ (some coll.)",
+        "C(educ2)[T.3]": "Educ (some coll. or 2-yr.)",
         "C(educ2)[T.4]": "Educ (coll. grad.)",
         "age": "Age",
         "age2": "Age$^2$",
@@ -156,9 +156,9 @@ def esttab_ols_quantile(y, x, quantiles, df, z=None, significant_digits=2):
         "C(race2)[T.3]": "Race (Hispanic)",
         "C(race2)[T.4]": "Race (Asian)",
         "C(race2)[T.5]": "Race (Other)",
-        "C(region)[T.2]": "Region (MW)",
-        "C(region)[T.3]": "Region (South)",
-        "C(region)[T.4]": "Region (West)",
+        "C(region, Treatment(1))[T.2]": "Region (MW)",
+        "C(region, Treatment(1))[T.3]": "Region (South)",
+        "C(region, Treatment(1))[T.4]": "Region (West)",
         "Intercept": "Constant",
     }
     stargazer.rename_covariates(coeflabels)
